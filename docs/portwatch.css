@@ -1,0 +1,30 @@
+:root{color-scheme:light;--ink:#14161a;--muted:#5d6370;--line:#e4e6ea;--soft:#f4f5f7;--purple:#c4256f;--grad:linear-gradient(90deg,#ff5f8f,#ff9a4d)}
+body,header,.overview,details,.panel,dialog,figure,.notice{background:#fff;color:var(--ink);box-shadow:none}
+header{background:#fffffff2;border-color:var(--line)}
+.navlinks a,.filters button,.figures strong,.note b,dialog{color:var(--ink)}
+.note,.figures,.filters,details[open],figure>a{background:var(--soft);border-color:var(--line)}
+.note p,.evidence{color:var(--muted)}
+.repo,.filters button[aria-pressed=true],.filters button:hover{background:var(--ink);color:#fff}
+.pid,details:nth-child(2) .pid,details:nth-child(3) .pid,.gauge,.smallbar,.mini,.progress-meter{background:var(--soft);color:var(--ink)}
+.mini i,.progress-meter>div{background:var(--grad)}
+.mini:after{display:none}
+.tabs a,.current span,.pass{background:#e3f5ea;color:#17653c;border-color:#bfe5cd}
+.partial-chip{background:#fff0d9;color:#8a5200}
+.mark{background:var(--ink)}
+.mark i{background:#fff}
+.container{max-width:880px}
+.lead{flex-direction:column;text-align:center;margin:56px 0 32px}
+.lead h1{font-size:clamp(34px,6vw,60px);max-width:none}
+.verdict{font-size:clamp(64px,13vw,128px);font-weight:700;line-height:1.05;letter-spacing:-.06em;color:var(--purple)}
+.lead p{color:var(--muted);max-width:60ch;margin:8px auto 0}
+.number{color:var(--ink)}
+.race,.note,#support{display:none}
+.overview .stats{justify-content:center}
+.generation-grid{grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink)}
+.generation-grid .gen{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 4px;display:grid;grid-template-columns:44px 1fr 180px;gap:6px 16px}
+.generation-grid .gen>*{grid-column:2}
+.generation-grid .gen:before{content:counter(rank);grid-column:1;grid-row:1/span 5;font-size:30px;font-weight:700}
+.generation-grid{counter-reset:rank}
+.generation-grid .gen{counter-increment:rank}
+.generation-grid .era-progress{grid-column:3;grid-row:1/span 3;margin:0;padding:0;align-self:center}
+@media(max-width:720px){.generation-grid .gen{grid-template-columns:32px 1fr}.generation-grid .era-progress{grid-column:2;grid-row:auto}}
