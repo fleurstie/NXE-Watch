@@ -65,3 +65,26 @@ summary{padding:24px 28px}
 .fps{background:linear-gradient(90deg,#c04cff,#ff5f8f,#ff9a57);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
 footer{margin-top:88px}
 @media(max-width:760px){.pw-hero{grid-template-columns:1fr;gap:28px;padding:40px 0}.overview{padding:20px}.number{font-size:64px}section{margin-top:56px}.generation-grid .gen{padding:20px}.generation-grid .gen:before{display:none}.gen-top{padding-right:0;flex-wrap:wrap}.gen .era-progress span{position:static;font-size:24px}.summary{padding:16px}}
+.overview .progress-meter,.overview .stats{display:none}
+.pw-lead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:14px}
+.pw-lead em{font-style:normal;color:#6fe3bd}
+.pw-chip{display:inline-flex;align-items:center;gap:8px;text-align:left}
+.pw-chip .avatar{width:32px;height:32px;border:2px solid var(--c);background:#0c0c13;flex:none}
+.pw-board button{background:none;border:0;padding:0;color:var(--ink);border-radius:8px}
+.pw-marks{position:relative;height:76px;margin-top:32px}
+.pw-marks button{position:absolute;bottom:12px;transform:translateX(-50%)}
+.pw-marks .pw-chip{flex-direction:column;gap:4px;font-size:12px}
+.pw-marks button:after{content:"";position:absolute;left:50%;top:100%;height:12px;border-left:2px solid #555470}
+.pw-track{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.pw-board .pw-track button{height:26px;background:var(--soft);border-radius:3px}
+.pw-board .pw-track button.on{background:var(--c)}
+.pw-labels{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:10px;text-align:center;font-size:12px;line-height:1.3}
+.pw-labels small{display:block;color:var(--muted);margin-top:3px}
+.pw-detail{margin-top:28px;background:var(--soft);border-radius:12px;padding:18px 20px;min-height:110px}
+.pw-detail p{color:var(--muted);font-size:14px;margin-top:6px}
+.pw-crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+.pw-board .pw-crew button{border:1px solid var(--line);padding:12px;text-align:left;border-radius:12px}
+.pw-crew small{display:block;color:var(--muted);flex-basis:100%}
+.pw-crew .pw-chip{display:grid;grid-template-columns:32px 1fr;column-gap:10px}
+.pw-crew .avatar{grid-row:span 2}
+@media(max-width:760px){.pw-labels{grid-template-columns:repeat(4,1fr);row-gap:10px}.pw-labels div:before{content:"";display:block}.pw-marks .pw-chip b{display:none}}
