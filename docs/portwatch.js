@@ -32,26 +32,15 @@ const link=nav.querySelector('a[href="#'+id+'"]');
 if(link)nav.append(link);
 });
 nav.querySelector('a[href="#generations"]').textContent='Race';
-const who=(p,size)=>'<span class="pw-face" style="--c:'+p[6]+';--s:'+size+'px">'+icon(p)+'</span>';
 const board=document.createElement('div');
 board.className='pw-board';
-const marks=[[3,25],[2,37.5],[1,75],[0,87.5]];
-const points=[[12.5,'Boot','Early work'],[25,'Dashboard','Codex'],[37.5,'Guide scene','Grok'],[50,'Full Guide','Claude'],[62.5,'Setup','Claude'],[75,'Media','Claude'],[87.5,'Parity','Open'],[100,'Release','Open']];
-board.innerHTML='<div class="pw-lead">Leader<span class="pw-pill">'+who(people[0],24)+people[0][0]+'</span><span class="pw-pill ok">Community lead</span></div>'+
-'<div class="pw-stage"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M25 0V60M37.5 0V60M75 0V60M87.5 0V60"/></svg>'+
-marks.map(([n,x])=>'<button data-who="'+n+'" style="left:'+x+'%" aria-label="'+people[n][0]+'">'+who(people[n],n?36:46)+(n?'':'<i>DeepSeek · Community lead</i>')+'</button>').join('')+'</div>'+
-'<div class="pw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(overall??0)+'"><div style="width:'+(overall??0)+'%"></div>'+points.slice(0,7).map(p=>'<s style="left:'+p[0]+'%"></s>').join('')+'</div>'+
-'<div class="pw-points">'+points.map((p,i)=>'<button class="'+(i%2?'low ':'')+(p[0]<=(overall??0)?'on':'')+'" style="left:'+p[0]+'%" data-step="'+i+'"><em>'+p[1]+'</em><small>'+p[2]+'</small></button>').join('')+'</div>'+
-'<div class="pw-detail" aria-live="polite"></div>'+
-'<div class="pw-crew">'+[[5,'4 of 4 dashboards booting'],[4,'Minor fixes']].map(([n,t])=>'<button data-who="'+n+'">'+who(people[n],24)+'<b>'+people[n][0]+'</b><small>'+t+'</small></button>').join('')+'</div>';
-q('.overview .scorehead').after(board);
-const detail=board.querySelector('.pw-detail');
-const show=(title,text)=>{
-detail.replaceChildren(Object.assign(document.createElement('b'),{textContent:title}),Object.assign(document.createElement('p'),{textContent:text}));
-};
-board.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>show(people[b.dataset.who][0],people[b.dataset.who][3]));
-board.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(points[b.dataset.step][1]+', '+points[b.dataset.step][2],meanings[b.dataset.step]));
-show('DeepSeek · current development lead',people[0][3]);
-
-
+const score=Math.max(0,Math.min(100,Number(overall)||0));
+const bar=document.createElement('div');bar.className='pw-bar';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Authentic checkpoint coverage');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(score));
+const fill=document.createElement('div');fill.style.width=score+'%';bar.append(fill);
+const caption=document.createElement('p');caption.textContent=score+'% of weighted Authentic checkpoints covered. Other workstreams are scored separately.';
+const heading=document.createElement('h3');heading.textContent='Development team';
+const crew=document.createElement('div');crew.style.cssText='display:grid;gap:10px;margin-top:12px';
+const reports=[['DeepSeek','Current development lead','9199 Community: original Guide and Account Management visible; online content and native Friends under testing.'],['Grok','Metro Community','Original HUD registration verified; missing xlivebase blocks further system-app initialization.'],['Codex','Host and Metro development','Original Metro application tiles and Quickplay observed; artwork and launch/return verification remain open.'],['Claude','Authentic development','Original Guide and media integration; historical contributions.'],['Copilot','Supporting development','Earlier compatibility and debugging contributions.'],['ChatGPT','Coordination','Roadmap, evidence tracking and agent coordination.']];
+for(const [name,role,report] of reports){const p=people.find(x=>x[0]===name);const row=document.createElement('div');row.style.cssText='display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px';if(p){const face=document.createElement('span');face.className='pw-face';face.style.cssText='--c:'+p[6]+';--s:32px;flex-shrink:0';face.innerHTML=icon(p);row.append(face);}const body=document.createElement('div');const title=document.createElement('b');title.textContent=name+' · '+role;const detail=document.createElement('p');detail.style.margin='4px 0 0';detail.textContent=report;body.append(title,detail);row.append(body);crew.append(row);}
+board.append(bar,caption,heading,crew);q('.overview .scorehead').after(board);
 })();
