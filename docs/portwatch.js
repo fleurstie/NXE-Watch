@@ -52,4 +52,20 @@ detail.replaceChildren(Object.assign(document.createElement('b'),{textContent:ti
 board.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>show(people[b.dataset.who][0],people[b.dataset.who][3]));
 board.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(points[b.dataset.step][1]+', '+points[b.dataset.step][2],meanings[b.dataset.step]));
 show('Claude took over',people[0][3]);
+
+// Dated cross-branch report; deliberately excluded from numerical checkpoint scores.
+const update=document.createElement('section');
+update.id='jan02-update';
+update.style.cssText='margin:24px 0;padding:20px;border:1px solid #8885;border-radius:12px';
+const h=document.createElement('h2');h.textContent='2 January 2027 — Parallel development';update.append(h);
+for(const [name,body] of [
+['Authentic','9199 original Guide visuals observed; exclusive input focus, avatar fidelity and renderer regressions remain open.'],
+['Host · 14699','Featured and Quickplay show PC apps. Alpha transparency, mismatched artwork and launch/return verification remain open.'],
+['Community · 9199','Friendship and service messaging reported; original online state, membership, native cards and Messenger remain incomplete.'],
+['Community · 14699','Cross-version presence and original friend-online toast verified in agent report. Native account and Friends launches blocked; local 329374b not confirmed pushed.'],
+['Future Desktop','Metro 14699 preferred for a standalone Linux session, sharing Host and Community with 9199. Not implemented.']
+]){const p=document.createElement('p');const b=document.createElement('strong');b.textContent=name+': ';p.append(b,document.createTextNode(body));update.append(p);}
+const note=document.createElement('small');note.textContent='Reported branch evidence; no checkpoint score increases without acceptance tests.';update.append(note);
+q('#activity').before(update);
+
 })();
