@@ -81,7 +81,7 @@ footer{margin-top:88px}
 .pw-stage button:last-child .pw-face{box-shadow:0 0 0 4px #2f92f544,0 0 22px #2f92f5aa}
 .pw-stage i{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 10px}
 .pw-bar{position:relative;height:24px;border-radius:30px;background:#222230;overflow:hidden}
-.pw-bar div{width:75%;height:100%;border-radius:30px;background:var(--grad);box-shadow:0 0 24px #2f92f588}
+.pw-bar div{width:0%;height:100%;border-radius:30px;background:var(--grad);box-shadow:0 0 24px #2f92f588}
 .pw-bar s{position:absolute;top:0;bottom:0;width:2px;background:#14141e}
 .pw-points{position:relative;height:104px}
 .pw-board .pw-points button{position:absolute;top:10px;transform:translateX(-50%);white-space:nowrap;font-size:12px;line-height:1.4;text-align:center}
